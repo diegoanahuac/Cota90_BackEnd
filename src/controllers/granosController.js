@@ -62,4 +62,14 @@ const deleteGrano = async (req, res) => {
   }
 };
 
-module.exports = { getGranos, getGranoById, createGrano, updateGrano, deleteGrano };
+const hardDeleteGrano = async (req, res) => {
+  try {
+    const grano = await Grano.findByIdAndDelete(req.params.id);
+    if (!grano) return res.status(404).json({ message: 'Grano no encontrado' });
+    res.json({ message: `Grano "${grano.name}" eliminado permanentemente` });
+  } catch (error) {
+    res.status(500).json({ message: 'Error al eliminar grano', error: error.message });
+  }
+};
+
+module.exports = { getGranos, getGranoById, createGrano, updateGrano, deleteGrano, hardDeleteGrano };
